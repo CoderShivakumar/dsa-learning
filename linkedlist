@@ -1,0 +1,166 @@
+# Linked List - Revision Notes
+
+## 1. What is a Linked List?
+
+A Linked List is a collection of nodes connected using references.
+
+Example:
+
+50 → 100 → 150 → null
+
+Each node contains:
+
+1. Data
+2. Reference to the next node
+
+---
+
+## 2. Node Structure
+
+```java
+class Node{
+    int data;
+    Node next;
+
+    Node(int data){
+        this.data = data;
+    }
+}
+```
+
+* data stores value.
+* next stores reference to next node.
+
+---
+
+## 3. Creating Nodes
+
+```java
+Node n1 = new Node(50);
+Node n2 = new Node(100);
+Node n3 = new Node(150);
+```
+
+---
+
+## 4. Connecting Nodes
+
+```java
+n1.next = n2;
+n2.next = n3;
+```
+
+Result:
+
+50 → 100 → 150 → null
+
+---
+
+## 5. Meaning of current
+
+```java
+Node current = n1;
+```
+
+current is a pointer used to traverse the list.
+
+---
+
+## 6. Meaning of current.next
+
+```java
+current.next
+```
+
+Returns reference of the next node.
+
+Example:
+
+current → 50 → 100 → 150
+
+current.next points to node 100.
+
+---
+
+## 7. Moving to Next Node
+
+```java
+current = current.next;
+```
+
+Moves current pointer to the next node.
+
+Example:
+
+Before:
+current → 50 → 100 → 150
+
+After:
+50 → current → 100 → 150
+
+---
+
+## 8. Traversal
+
+```java
+Node current = n1;
+
+while(current != null){
+    System.out.println(current.data);
+    current = current.next;
+}
+```
+
+Traversal means visiting every node exactly once.
+
+Output:
+
+50
+100
+150
+
+---
+
+## 9. Counting Nodes
+
+```java
+int count = 0;
+
+while(current != null){
+    count++;
+    current = current.next;
+}
+```
+
+Count increases for every node visited.
+
+---
+
+## 10. Search Concept
+
+```java
+if(current.data == target)
+```
+
+Compare current node value with target value.
+
+If matched:
+
+* Value found.
+* Can break the loop.
+
+---
+
+## Key Points
+
+✓ Node = Data + Next Reference
+
+✓ current = where I am now
+
+✓ current.next = next node reference
+
+✓ current = current.next = move to next node
+
+✓ current == null = end of linked list
+
+✓ Traversal is the foundation for counting, searching, insertion and deletion.
